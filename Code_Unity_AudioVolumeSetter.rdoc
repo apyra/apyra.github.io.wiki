@@ -1,0 +1,25 @@
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.Audio;
+
+namespace Apyra.CoreSO
+{
+
+public class AudioVolumeSetter : MonoBehaviour
+{
+
+    	public AudioMixer Mixer;
+        public string ParameterName = "";
+        public FloatVariableSO Variable;
+
+        private void Update()
+        {
+            float dB = Variable.Value > 0.0f ?
+                20.0f * Mathf.Log10(Variable.Value) : 
+                -80.0f;
+
+            Mixer.SetFloat(ParameterName, dB);
+        }
+}
+
+}
